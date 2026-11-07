@@ -13,7 +13,7 @@ If the sync PR merged cleanly, or says "auto-resolved", just review the SDK chan
 
 ## Layout
 
-Five standalone public repos — `tyleryancey/light-{sudoku,chess,ledger,ringtone-studio,tides}` — cloned at `~/Documents/lightphone/light-<tool>`. Each has `origin` → its own repo and `upstream` → `lightphone/light-sdk`. The tool itself is always the `tool/` module; `tool/lighttool.toml` holds its identity.
+Five standalone public repos — `tyleryancey/light-{sudoku,chess,ledger,ringtone-studio,tides}` — cloned at `~/Projects/lightphone/light-<tool>`. Each has `origin` → its own repo and `upstream` → `lightphone/light-sdk`. The tool itself is always the `tool/` module; `tool/lighttool.toml` holds its identity.
 
 **`upstream` is strictly read-only.** Fetch from it freely. Never push to it, and never open issues or PRs against `lightphone/*`.
 
@@ -35,7 +35,7 @@ Had such a call *succeeded*, it would have opened a PR on a repo we treat as rea
 **1. Confirm a clean tree, then fetch both remotes.**
 
 ```bash
-cd ~/Documents/lightphone/light-<tool>
+cd ~/Projects/lightphone/light-<tool>
 git status --short          # must be empty
 git fetch origin && git fetch upstream main
 ```

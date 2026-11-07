@@ -46,12 +46,12 @@ Restructure Tyler's Light Phone III tool development so that:
 - **Zero PRs ever sent upstream**, but sudoku carries genuine SDK fixes (safe-drawing insets to `LightActivity.kt`/`LightScreen.kt`) that pending upstream changes will collide with.
 - Releases: 5 (all Sudoku, latest v1.3.2); tags `sudoku-v*`, `tides-v0.1.0`, inherited `v0.0.x`. Chess (submission-ready), ringtone-studio (device-verified), ledger have no releases.
 
-### Local (`~/Documents/lightphone`)
+### Local (`~/Projects/lightphone`)
 
 - Three object stores: `light-tools` (clone, hosts worktrees `-correspondence-chess`, `-ledger`, `-ringtone-studio`; the ringtone worktree is registered under the mismatched name `rt-worktree`); `light-tools-tides` (independent second clone of the same remote); `light-sdk` (pristine upstream clone, never built).
 - **At-risk work:** `ledger` 28 commits ahead of origin, unpushed, objects living in `light-tools/.git`; `light-tools-sun-and-moon/CLAUDE-sun-and-sky.md` (complete tool spec, no version control, single copy); four `Untitled_*` scratchpads (incl. the sync-conflict resolution recipe, misnamed `Untitled_chess`); gitignored `.superpowers/sdd/` briefs+review diffs, `.remember/` logs, `local.properties`, `sdk/emulator/keys/`.
 - Chess worktree dirty: `settings.gradle.kts` (foojay plugin block) + `lighttool.toml` (`serverPackage` → `com.lightos` device flip) + untracked `gradle-daemon-jvm.properties`.
-- ~2.3 GB of ~3.1 GB is regenerable build output. Out of scope but flagged: `~/Documents/light-phone-3-lightos-dev/` (1.5 GB, third remote `tyleryancey/light-sdk-sudoku-port`), `lightphone.zip` (755 MB), `light-tools-tides.zip` (79 MB).
+- ~2.3 GB of ~3.1 GB is regenerable build output. Out of scope but flagged: `~/Projects/lightphone/light-phone-3-lightos-dev/` (1.5 GB, third remote `tyleryancey/light-sdk-sudoku-port`), `lightphone.zip` (755 MB), `light-tools-tides.zip` (79 MB).
 
 ## 4. Design
 
@@ -99,7 +99,7 @@ The pristine local `light-sdk` vendor clone is retired; the fork's mirrored `mai
 ### 4.5 Local machine layout
 
 ```
-~/Documents/lightphone/
+~/Projects/lightphone/
   light-sdk/               fork clone (origin=tyleryancey/light-sdk, upstream=lightphone/light-sdk)
   light-sudoku/            clone of tyleryancey/light-sudoku
   light-tides/             clone of tyleryancey/light-tides
@@ -122,7 +122,7 @@ The pristine local `light-sdk` vendor clone is retired; the fork's mirrored `mai
 4. **Re-point local folders:** convert each worktree/clone into a standalone clone of its new repo; rename folders to match repo names; carry over gitignored precious state. Re-point the vendor `light-sdk` clone at the renamed fork (origin=tyleryancey/light-sdk, upstream=lightphone/light-sdk), preserving its untracked `CLAUDE.md`.
 5. **Clean the fork** (only after 3–4 verified): delete tool branches, delete the 12 inherited branches, reset `main` to upstream, remove old sync workflow, rename `light-tools` → `light-sdk`, update description.
 6. **Verify:** every repo `./gradlew check` green; releases intact; every folder opens in Android Studio; worktree removal left no stale registrations.
-7. **Aftercare (per-item user decision):** archive/delete `light-sdk-sudoku-port` + `~/Documents/light-phone-3-lightos-dev/`; delete stale snapshot zips; gradle-clean sweep (~2.3 GB); file the insets issue upstream; add unshared tools to Discussions → Tools and awesome-light.
+7. **Aftercare (per-item user decision):** archive/delete `light-sdk-sudoku-port` + `~/Projects/lightphone/light-phone-3-lightos-dev/`; delete stale snapshot zips; gradle-clean sweep (~2.3 GB); file the insets issue upstream; add unshared tools to Discussions → Tools and awesome-light.
 
 **Rollback:** steps 1–4 are purely additive; until step 5 the old fork still contains everything.
 

@@ -10,7 +10,7 @@
 # clone has an `upstream` remote pointing at lightphone/light-sdk (read-only) and an
 # unpinned gh can resolve the base repo to upstream.
 #
-# Usage: health.sh [workspace-root]     (default: ~/Documents/lightphone)
+# Usage: health.sh [workspace-root]     (default: ~/Projects/lightphone)
 
 set -u
 set -o pipefail

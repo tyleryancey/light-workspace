@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Work from `/Users/tyleryancey/Documents/lightphone` unless a step says otherwise.
+- Work from `/Users/tyleryancey/Projects/lightphone` unless a step says otherwise.
 - `gh` must be authenticated as `tyleryancey` (verify in Task 1). All new repos are **public**, named `light-<tool>`.
 - **Nothing is deleted, reset, or force-pushed until its replacement is verified.** Task 8 (fork cleanup) runs only after its listed preconditions pass.
 - **`lightphone/*` repos are read-only.** No issues, PRs, comments, or pushes to upstream from this plan (upstream's issue-first rule + AI policy make that human-only).
@@ -629,7 +629,7 @@ Expected: each pair differs only because of the one `ci:` setup commit on the ne
 - [ ] **Step 1: Clone the five new repos**
 
 ```bash
-cd /Users/tyleryancey/Documents/lightphone
+cd /Users/tyleryancey/Projects/lightphone
 for t in sudoku chess ledger ringtone-studio tides; do git clone "https://github.com/tyleryancey/light-$t.git"; done
 ```
 Expected: five new folders.
@@ -745,7 +745,7 @@ Expected: all five public with default branch `main` and protection contexts set
 - [ ] Delete old local folders `light-tools/` and `light-tools-tides/` (everything is pushed; ~1.4 GB back)
 - [ ] Delete `light-tools-sun-and-moon/` (spec rescued to specs/sun-and-sky.md) and the four `Untitled_*` files (rescued to notes/)
 - [ ] Delete `~/Documents/lightphone.zip` (755 MB) and `~/Documents/light-tools-tides.zip` (79 MB)
-- [ ] Review then archive/delete `~/Documents/light-phone-3-lightos-dev/` (1.5 GB; contains an untracked ledger plan doc — check before deleting) and the `tyleryancey/light-sdk-sudoku-port` GitHub repo
+- [ ] Review then archive/delete `~/Projects/lightphone/light-phone-3-lightos-dev/` (1.5 GB; contains an untracked ledger plan doc — check before deleting) and the `tyleryancey/light-sdk-sudoku-port` GitHub repo
 - [ ] `./gradlew clean` in idle projects (~2.3 GB regenerable output)
 - [ ] Review/merge the open sync PRs the smoke test created in each tool repo
 - [ ] Write and file the safe-drawing-insets issue upstream (human-authored, issue-first; patch lives in light-sudoku's sdk/ delta)

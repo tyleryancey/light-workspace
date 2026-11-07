@@ -25,10 +25,10 @@ Everything below runs against `tyleryancey/*`. **`lightphone/*` is strictly read
 
 ## Step 1 — Greenfield branch in the light-sdk clone
 
-`~/Documents/lightphone/light-sdk` is a clone of `tyleryancey/light-sdk`, which mirrors upstream `lightphone/light-sdk` and holds only `main`. It's the staging area for new tools, not a tool repo itself.
+`~/Projects/lightphone/light-sdk` is a clone of `tyleryancey/light-sdk`, which mirrors upstream `lightphone/light-sdk` and holds only `main`. It's the staging area for new tools, not a tool repo itself.
 
 ```bash
-cd ~/Documents/lightphone/light-sdk
+cd ~/Projects/lightphone/light-sdk
 git fetch origin
 git switch -c <tool> origin/main
 ```
@@ -71,8 +71,8 @@ The commit is not optional bookkeeping. The script's preflight runs `git show "$
 From inside the light-sdk clone, with the branch still checked out:
 
 ```bash
-cd ~/Documents/lightphone/light-sdk
-~/Documents/lightphone/light-workspace/ci/create-tool-repo.sh <tool> <branch> "<description>"
+cd ~/Projects/lightphone/light-sdk
+~/Projects/lightphone/light-workspace/ci/create-tool-repo.sh <tool> <branch> "<description>"
 ```
 
 It prints `OK: https://github.com/tyleryancey/light-<tool>` on success.
@@ -85,7 +85,7 @@ Two things about it that aren't obvious:
 ## Step 4 — Local clone for Android Studio
 
 ```bash
-cd ~/Documents/lightphone
+cd ~/Projects/lightphone
 git clone https://github.com/tyleryancey/light-<tool>.git
 cd light-<tool>
 git remote add upstream https://github.com/lightphone/light-sdk.git
@@ -103,8 +103,8 @@ Consequence to internalize immediately: **that `upstream` remote is why every `g
 The script installed `README.md`, `SUBMISSION.md`, and `.github/pull_request_template.md`. Two docs are yours to place, at the repo root (matching ringtone-studio and tides). `main` is protected, so this happens on a branch — it becomes the repo's first PR:
 
 ```bash
-W=~/Documents/lightphone/light-workspace
-cd ~/Documents/lightphone/light-<tool>
+W=~/Projects/lightphone/light-workspace
+cd ~/Projects/lightphone/light-<tool>
 git switch -c docs/plan-of-record
 cp $W/ci/templates/CLAUDE.md        CLAUDE.md
 cp $W/ci/templates/00-ASSESSMENT.md 00-ASSESSMENT.md
