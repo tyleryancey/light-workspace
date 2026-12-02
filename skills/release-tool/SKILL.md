@@ -129,7 +129,7 @@ git tag v1.3.2            # LIGHTWEIGHT only — never `git tag -a` (see below)
 git push origin v1.3.2
 ```
 
-**The tag must be lightweight, not annotated.** Proven on light-wiki v0.1.0
+**The tag must be lightweight, not annotated.** Proven on light-cyclopedia v0.1.0
 (2026-08-07): for a tag-triggered run, `actions/checkout@v4` force-rewrites
 the local tag ref to the *peeled commit* (`+<GITHUB_SHA>:refs/tags/vX.Y.Z`).
 The release workflow's versionCode step then runs `git fetch --tags --quiet`,
