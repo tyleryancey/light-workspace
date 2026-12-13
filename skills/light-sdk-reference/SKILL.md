@@ -18,7 +18,9 @@ description: >-
 
 Generated from `lightphone/light-sdk` source by `scripts/generate.py`. Nothing
 under `references/` is written by hand, so it is exactly as current as its last
-generation: `references/VERSION` says which sdkVersion and commit.
+generation: `references/VERSION` says which sdkVersion and commit. The SDK is
+MIT-licensed by The Light Phone, and `references/LICENSE` is its license, copied
+on every run: keep it with these files.
 
 ## Look things up in this order
 

@@ -14,7 +14,9 @@ What it extracts, per module (client, ui, shared, plugin):
   declarations, `private`/`internal` and `override` members are skipped.
 Plus, verbatim: the build plugin's rule constants (blocked imports, blocked
 code patterns, allowed plugins/KSP processors, build-script bans), the
-dependency allow-list, the docs/ folder, and the examples index.
+dependency allow-list, the docs/ folder, and the examples index. The SDK's
+LICENSE (MIT) is copied too, since its notice has to ship with material copied
+from the SDK; a checkout without one stops the script before it writes anything.
 
 The parser is a line-oriented approximation of Kotlin, not a compiler: it
 strips strings and comments before counting braces and parentheses, which is
@@ -388,6 +390,11 @@ def main() -> int:
     if not (repo / "sdk").is_dir() or not (repo / "plugin").is_dir():
         print(f"{repo} does not look like a light-sdk checkout (needs sdk/ and plugin/)", file=sys.stderr)
         return 2
+    license_file = repo / "LICENSE"
+    if not license_file.is_file():
+        print(f"{repo} has no LICENSE. The reference copies SDK material, so it has to ship "
+              "with the SDK's license notice; nothing was written.", file=sys.stderr)
+        return 2
 
     sha, date = git_head(repo)
     version = sdk_version(repo)
@@ -453,6 +460,8 @@ def main() -> int:
         examples += [f"## {ex.name}", ""] + [f"- `{f}`" for f in files] + [""]
     (out / "examples.md").write_text("\n".join(examples), encoding="utf-8")
 
+    # The SDK's license notice travels with everything copied from it.
+    shutil.copyfile(license_file, out / "LICENSE")
     (out / "VERSION").write_text(f"sdkVersion={version}\ncommit={sha}\ndate={date}\n", encoding="utf-8")
     total = sum(counts.values())
     print(f"sdkVersion {version} @ {sha[:12]} ({date}): {total} declarations "
