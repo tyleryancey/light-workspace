@@ -15,7 +15,7 @@
 set -u
 set -o pipefail
 
-WORKSPACE="${1:-$HOME/Documents/lightphone}"
+WORKSPACE="${1:-$HOME/Projects/lightphone}"
 EXPECTED_PKG="com.lightos"
 NOW=$(date +%s)
 
