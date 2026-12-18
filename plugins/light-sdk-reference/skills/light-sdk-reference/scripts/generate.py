@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate the Light SDK API reference from a light-sdk checkout.
 
-    python3 skills/light-sdk-reference/scripts/generate.py /path/to/light-sdk
+    python3 plugins/light-sdk-reference/skills/light-sdk-reference/scripts/generate.py /path/to/light-sdk
 
-Writes skills/light-sdk-reference/references/ (or --out). Pure stdlib, and
+Writes the references/ folder beside scripts/ (or --out). Pure stdlib, and
 deterministic: regenerating against the same commit produces no diff, so a
 changed reference in `git diff` always means the SDK changed.
 

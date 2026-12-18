@@ -47,10 +47,12 @@ on every run: keep it with these files.
 
 ## Regenerate
 
+From the root of `light-workspace`, where this skill's source lives:
+
 ```bash
 git -C ~/Projects/light-sdk-upstream pull   # or clone lightphone/light-sdk anywhere
-python3 skills/light-sdk-reference/scripts/generate.py ~/Projects/light-sdk-upstream
-git diff --stat skills/light-sdk-reference/references   # a diff means the SDK changed
+python3 plugins/light-sdk-reference/skills/light-sdk-reference/scripts/generate.py ~/Projects/light-sdk-upstream
+git diff --stat plugins/light-sdk-reference/skills/light-sdk-reference/references   # a diff means the SDK changed
 ```
 
 The script is stdlib-only and deterministic: the same commit always produces
