@@ -6,11 +6,12 @@ These are not symlinked into `~/.claude/skills` the way `skills/` is, and must n
 
 ## Changing one
 
-1. Edit the files here and commit. Don't edit `~/.claude/plugins/synced/`. It is a cache that the sync overwrites, and the sync never writes back to the account.
-2. Zip the plugin so that the zip holds a single top-level `<name>/` folder:
-   `cd plugins && zip -qrX /tmp/<name>.zip <name> -x '*.DS_Store'`
-3. Upload it at claude.ai/customize/plugins → Add → Upload plugin, over the existing plugin. Don't delete it first, because a re-upload keeps the plugin's id and bumps its version.
-4. Start a new Claude Code session and check `~/.claude/plugins/synced/*/manifest.json`. There should be one entry for the plugin, with its id unchanged and its version one higher.
+1. Edit the files here, raise `version` in the plugin's `.claude-plugin/plugin.json`, and commit. Don't edit `~/.claude/plugins/synced/`. It is a cache that the sync overwrites, and the sync never writes back to the account.
+2. Run `plugins/build-zip.sh <name>`. It compares the source with the copy that is live, then builds `plugins/dist/<name>.zip` from `HEAD`. It stops if the live copy has text this source never had, because the upload would drop it. Merge that text in first, or pass `--replace-live` if dropping it is what you want.
+3. Upload the zip at claude.ai/customize/plugins → Add → Upload plugin, over the existing plugin. Don't delete it first, because a re-upload keeps the plugin's id.
+4. Start a new Claude Code session and run the script again. It should say that live is already your version and there is nothing to upload. `claude plugin list` shows the version too.
+
+Two numbers describe a plugin. `version` in `plugin.json` is ours. The one in `~/.claude/plugins/synced/*/manifest.json` is claude.ai's count of uploads, which goes up with each upload and can jump by more than one.
 
 ## light-sdk-reference
 
