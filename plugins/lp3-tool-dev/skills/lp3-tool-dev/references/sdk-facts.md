@@ -5,6 +5,12 @@ Every claim here was checked against SDK source. Paths are relative to the
 fact **and its citation** here — re-verification should always be a `grep`,
 never a guess.
 
+**These facts are for v0.4.7. A tool repo builds against its own copy of the
+SDK**, so check `sdkVersion` in its `gradle.properties` first. If it isn't
+`0.4.7`, confirm each fact in that repo's own `plugin/` and `sdk/` before relying
+on it. "What changed since the July snapshot" below lists rules to un-learn for
+v0.4.7; a repo on an older SDK may still be under the old ones.
+
 Snapshot verified: **13 December 2026**, against `lightphone/light-sdk` tag
 `v0.4.4` (commit `24301e9`, released 2026-12-11). **Carried to tag `v0.4.7`**
 (commit `f42dc89`, released 2026-12-17) **on 17 December 2026**, by diff: 30

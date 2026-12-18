@@ -17,6 +17,34 @@ enforces, verified against SDK source), the **house conventions** (how these
 tools get built here), and the **submission lens** (will this pass vetting).
 Hold all three at once — they are one way of working, not three checklists.
 
+## Check the repo's SDK version first
+
+A tool repo carries its own copy of the SDK and builds against that copy, not
+the latest release. `references/sdk-facts.md` and the `light-sdk-reference`
+skill describe **v0.4.7**, and most existing tool repos are behind it. So before
+you state a rule, add a dependency, or write code in a repo:
+
+```bash
+grep '^sdkVersion' gradle.properties
+```
+
+**If it isn't 0.4.7, the repo's own source decides.** Use the facts sheet to know
+what to look for, then confirm each fact you rely on in that repo:
+
+- **Scan rules and dependency allow-list:**
+  `plugin/src/main/kotlin/com/thelightphone/plugin/LightSdkPlugin.kt`. Older SDKs
+  keep the allow-list in this file, as `ALLOWED_DEPENDENCIES`. v0.4.7 keeps it in
+  `allowed-dependencies.txt` under `plugin/src/main/resources/`, so that file
+  being absent means an older SDK, not that there are no rules.
+- **Permissions and `lighttool.toml`:** `LightToolMetadata.kt`, in the same folder
+  as `LightSdkPlugin.kt`.
+- **`minSdk`, `targetSdk`:** the root `build.gradle.kts`.
+- **Repositories and credentials:** `settings.gradle.kts`.
+- **Screens, components, service calls:** `sdk/`.
+
+Say which version an answer is for. If the tool needs something only a newer SDK
+has, syncing the repo to it is the user's decision, not a step to take on the way.
+
 ## The arc for a new tool idea or a plan request
 
 When someone brings a tool idea — or asks how to start, structure, or scope one —
