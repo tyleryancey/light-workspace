@@ -1,4 +1,4 @@
-_Generated from `lightphone/light-sdk` @ `24301e943605` (2026-12-11), sdkVersion **0.4.4**. Do not edit by hand: rerun `scripts/generate.py`._
+_Generated from `lightphone/light-sdk` @ `f42dc89cbe4b` (2026-12-17), sdkVersion **0.4.7**. Do not edit by hand: rerun `scripts/generate.py`._
 
 # Install policy
 

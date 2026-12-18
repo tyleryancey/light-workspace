@@ -1,6 +1,6 @@
 # Light SDK symbol index
 
-_Generated from `lightphone/light-sdk` @ `24301e943605` (2026-12-11), sdkVersion **0.4.4**. Do not edit by hand: rerun `scripts/generate.py`._
+_Generated from `lightphone/light-sdk` @ `f42dc89cbe4b` (2026-12-17), sdkVersion **0.4.7**. Do not edit by hand: rerun `scripts/generate.py`._
 
 One line per public declaration: `Qualified.name` kind — module — file. grep this file first, then open `api/<module>.md` at that file's section.
 
@@ -460,6 +460,7 @@ One line per public declaration: `Qualified.name` kind — module — file. grep
 - `LightServiceMethod.GetVersion` object — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
 - `LightServiceMethod.GetVersion.Response` class — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
 - `LightServiceMethod.id` val — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
+- `LightServiceMethod.OpenBluetoothSettings` object — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
 - `LightServiceMethod.OpenDialer` object — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
 - `LightServiceMethod.OpenDialer.Request` class — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
 - `LightServiceMethod.ReleaseLocationUpdates` object — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
@@ -471,6 +472,7 @@ One line per public declaration: `Qualified.name` kind — module — file. grep
 - `LightServiceMethod.responseSerializer` val — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
 - `LightServiceMethod.SetRingtone` object — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
 - `LightServiceMethod.SetRingtone.Request` class — shared — `sdk/shared/src/main/kotlin/com/thelightphone/sdk/shared/LightServiceMethod.kt`
+- `LightStreamDisplay` class — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/AudioTypes.kt`
 - `LightStreamMetadata` class — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/AudioTypes.kt`
 - `LightSurfaceScheme` class — ui — `sdk/ui/src/main/kotlin/com/thelightphone/sdk/ui/LightIcon.kt`
 - `LightText` fun — ui — `sdk/ui/src/main/kotlin/com/thelightphone/sdk/ui/LightText.kt`
@@ -578,6 +580,7 @@ One line per public declaration: `Qualified.name` kind — module — file. grep
 - `MicSource` class — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/AudioTypes.kt`
 - `NetworkStatus` class — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/LightConnectivity.kt`
 - `NO_MEDIA_ITEM` val — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/LightAudioPlayer.kt`
+- `openBluetoothSettings` fun — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/LightSettings.kt`
 - `PermissionRequestLauncher` class — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/LightServiceConnection.kt`
 - `PermissionRequestLauncher.launch` fun — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/LightServiceConnection.kt`
 - `RecorderConfig` class — client — `sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/AudioTypes.kt`

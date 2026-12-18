@@ -1,6 +1,6 @@
 # Build-plugin rules (verbatim)
 
-_Generated from `lightphone/light-sdk` @ `24301e943605` (2026-12-11), sdkVersion **0.4.4**. Do not edit by hand: rerun `scripts/generate.py`._
+_Generated from `lightphone/light-sdk` @ `f42dc89cbe4b` (2026-12-17), sdkVersion **0.4.7**. Do not edit by hand: rerun `scripts/generate.py`._
 
 These are the constants the `com.thelightphone.light-sdk` Gradle plugin enforces at build time, copied from source. When this file and `lp3-tool-dev/references/sdk-facts.md` disagree, this file is the newer evidence; re-verify and update the facts file.
 

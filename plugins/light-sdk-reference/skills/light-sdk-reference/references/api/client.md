@@ -1,6 +1,6 @@
 # Light SDK API: `client`
 
-_Generated from `lightphone/light-sdk` @ `24301e943605` (2026-12-11), sdkVersion **0.4.4**. Do not edit by hand: rerun `scripts/generate.py`._
+_Generated from `lightphone/light-sdk` @ `f42dc89cbe4b` (2026-12-17), sdkVersion **0.4.7**. Do not edit by hand: rerun `scripts/generate.py`._
 
 Tool-facing framework: LightScreen, view models, jobs, permissions, storage, networking primitives.
 
@@ -25,12 +25,13 @@ Tool-facing framework: LightScreen, view models, jobs, permissions, storage, net
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/LightSdkApplication.kt](#sdkclientsrcmainkotlincomthelightphonesdklightsdkapplicationkt) — `LightSdkApplication`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/LightSdkReceiver.kt](#sdkclientsrcmainkotlincomthelightphonesdklightsdkreceiverkt) — `LightSdkReceiver`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/LightServiceConnection.kt](#sdkclientsrcmainkotlincomthelightphonesdklightserviceconnectionkt) — `callRemoteServiceMethod`, `checkPermission`, `PermissionRequestLauncher`, `rememberPermissionRequestLauncher`
+- [sdk/client/src/main/kotlin/com/thelightphone/sdk/LightSettings.kt](#sdkclientsrcmainkotlincomthelightphonesdklightsettingskt) — `openBluetoothSettings`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/LightToolManagerJobBridge.kt](#sdkclientsrcmainkotlincomthelightphonesdklighttoolmanagerjobbridgekt) — `LightToolManagerJobBridge`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/LightToolManagerNotifyJob.kt](#sdkclientsrcmainkotlincomthelightphonesdklighttoolmanagernotifyjobkt) — `LightToolManagerNotifyJob`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/LightViewModel.kt](#sdkclientsrcmainkotlincomthelightphonesdklightviewmodelkt) — `LightViewModel`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/LightWork.kt](#sdkclientsrcmainkotlincomthelightphonesdklightworkkt) — `LightJob`, `LIGHT_FAIL_REASON`, `LIGHT_SUCCESS_MESSAGE`, `LIGHT_SUCCESS_OUTPUT_FILE`, `LightJobResult`, `LightJobHandler`, `LightJobState`, `LightWork`, `LightJobWorkManagerWrapper`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/AudioExceptions.kt](#sdkclientsrcmainkotlincomthelightphonesdkaudioaudioexceptionskt) — `LightAudioException`, `LightAudioRecorderException`, `LightAudioCaptureException`, `LightAudioPlayerException`
-- [sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/AudioTypes.kt](#sdkclientsrcmainkotlincomthelightphonesdkaudioaudiotypeskt) — `LightAudioUsage`, `LightAudioPlayback`, `LightPlaybackState`, `LightRepeatMode`, `LightAudioErrorKind`, `LightAudioError`, `RecorderConfig`, `MicSource`, `CaptureConfig`, `AudioCapabilities`, `LightMediaMetadata`, `LightStreamMetadata`, `LightAudioSource`, `LightAudioItem`
+- [sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/AudioTypes.kt](#sdkclientsrcmainkotlincomthelightphonesdkaudioaudiotypeskt) — `LightAudioUsage`, `LightAudioPlayback`, `LightPlaybackState`, `LightRepeatMode`, `LightAudioErrorKind`, `LightAudioError`, `RecorderConfig`, `MicSource`, `CaptureConfig`, `AudioCapabilities`, `LightMediaMetadata`, `LightStreamMetadata`, `LightAudioSource`, `LightStreamDisplay`, `LightAudioItem`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/LightAudio.kt](#sdkclientsrcmainkotlincomthelightphonesdkaudiolightaudiokt) — `LightPlayerSpec`, `LightAudio`, `DefaultLightAudio`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/LightAudioCapture.kt](#sdkclientsrcmainkotlincomthelightphonesdkaudiolightaudiocapturekt) — `LightAudioCapture`
 - [sdk/client/src/main/kotlin/com/thelightphone/sdk/audio/LightAudioPlayer.kt](#sdkclientsrcmainkotlincomthelightphonesdkaudiolightaudioplayerkt) — `LightAudioPlayerAvailability`, `LightAudioPlayer`, `LightQueueItem`, `NO_MEDIA_ITEM`
@@ -869,6 +870,16 @@ fun rememberPermissionRequestLauncher(
 ): PermissionRequestLauncher?
 ```
 
+## sdk/client/src/main/kotlin/com/thelightphone/sdk/LightSettings.kt
+
+Package `com.thelightphone.sdk`
+
+### `openBluetoothSettings` (fun)
+
+```kotlin
+suspend fun openBluetoothSettings(): LightResult<Unit>
+```
+
 ## sdk/client/src/main/kotlin/com/thelightphone/sdk/LightToolManagerJobBridge.kt
 
 Package `com.thelightphone.sdk`
@@ -1424,6 +1435,14 @@ data class UrlSource(val url: String) : LightAudioSource
 
  A local or remote [url] supported by the platform player.
 
+### `LightStreamDisplay` (class)
+
+```kotlin
+enum class LightStreamDisplay
+```
+
+ How a detached player uses live metadata in the system's now-playing display.
+
 ### `LightAudioItem` (class)
 
 ```kotlin
@@ -1460,12 +1479,15 @@ data class LightPlayerSpec(
     val usage: LightAudioUsage = LightAudioUsage.Music,
     val playback: LightAudioPlayback = LightAudioPlayback.Attached,
     val cache: LightMediaCache? = null,
+    val streamDisplay: LightStreamDisplay = LightStreamDisplay.Off,
 )
 ```
 
 @property usage how items without their own [LightAudioItem.usage] play.
   Part of a detached session's identity: a later player must request the
   same one, even while the current item plays with a different usage.
+@property streamDisplay how the detached session uses live stream metadata
+  in now playing. Ignored for attached playback.
 
 ### `LightAudio` (interface)
 

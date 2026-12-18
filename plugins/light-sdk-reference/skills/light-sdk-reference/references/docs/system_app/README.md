@@ -1,4 +1,4 @@
-_Generated from `lightphone/light-sdk` @ `24301e943605` (2026-12-11), sdkVersion **0.4.4**. Do not edit by hand: rerun `scripts/generate.py`._
+_Generated from `lightphone/light-sdk` @ `f42dc89cbe4b` (2026-12-17), sdkVersion **0.4.7**. Do not edit by hand: rerun `scripts/generate.py`._
 
 ## Using the LightOS Emulator as a System App
 On real LP3 hardware, LightOS runs as a system app, which means it has access to Android functionality that a normal app does not. It is possible (and desirable) to run our LightOS emulator software _as_ a system app on an Android device emulator on your computer. **You will not be able to do this on any consumer Android hardware**. Besides running your tool on a real LP3 running a production build of LightOS, this will give you the best idea of how your tool will work on real Light hardware. Here are the instructions for setting it up:

@@ -1,6 +1,6 @@
 # Light SDK API: `shared`
 
-_Generated from `lightphone/light-sdk` @ `24301e943605` (2026-12-11), sdkVersion **0.4.4**. Do not edit by hand: rerun `scripts/generate.py`._
+_Generated from `lightphone/light-sdk` @ `f42dc89cbe4b` (2026-12-17), sdkVersion **0.4.7**. Do not edit by hand: rerun `scripts/generate.py`._
 
 Types shared between the client library and LightOS.
 
@@ -414,6 +414,12 @@ Annotations: `@Serializable`
 data class Request(
     val phoneNumber: String,
 )
+```
+
+#### `LightServiceMethod.OpenBluetoothSettings` (object)
+
+```kotlin
+object OpenBluetoothSettings : LightServiceMethod<Unit, Unit>
 ```
 
 #### `LightServiceMethod.GetCurrentLocation` (object)

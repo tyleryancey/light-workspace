@@ -1,4 +1,4 @@
-_Generated from `lightphone/light-sdk` @ `24301e943605` (2026-12-11), sdkVersion **0.4.4**. Do not edit by hand: rerun `scripts/generate.py`._
+_Generated from `lightphone/light-sdk` @ `f42dc89cbe4b` (2026-12-17), sdkVersion **0.4.7**. Do not edit by hand: rerun `scripts/generate.py`._
 
 # Tool Manager Integration
 The [`Tool Manager`](https://github.com/lightphone/light-tool-manager) allows Light Phone users to transfer data to and from their device locally using a browser-based interface. 
