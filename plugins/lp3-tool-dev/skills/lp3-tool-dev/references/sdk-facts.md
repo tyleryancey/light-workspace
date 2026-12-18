@@ -6,13 +6,57 @@ fact **and its citation** here — re-verification should always be a `grep`,
 never a guess.
 
 Snapshot verified: **13 December 2026**, against `lightphone/light-sdk` tag
-`v0.4.4` (commit `24301e9`, released 2026-12-11). Previous snapshot: July 2026,
-`plugin-0.0.12`.
+`v0.4.4` (commit `24301e9`, released 2026-12-11). **Carried to tag `v0.4.7`**
+(commit `f42dc89`, released 2026-12-17) **on 17 December 2026**, by diff: 30
+files differ between the two tags. Every fact here that cites one of those
+files was re-read at v0.4.7 and is corrected or marked below. Every other fact
+cites a file that is byte-identical at both tags, so it stands as verified on
+13 December. Nothing was re-run on the device for v0.4.7. The radar
+spike's findings (§8 to §10, §13) were merged in on 18 December 2026, and the
+source lines they cite were re-read at v0.4.7. Previous snapshot: July
+2026, `plugin-0.0.12`.
+
+Lines that cite *mail-spike evidence §n* refer to
+`_notes/mail-spike-2026-12-17.md`: scan and device observations made on 17
+December 2026 with a probe tool (`dev.tyler.mailprobe`).
 
 A fact marked *(carried forward)* was true in July and its mechanism is still
 in source, but it was not re-run for this snapshot. A fact marked *verified on
 a device* was seen on a real LP3 (LightOS is closed source); it carries the
 build and date it was seen on.
+
+## What changed since v0.4.4 (v0.4.5 to v0.4.7, 17 December 2026)
+
+Nothing in the scan rules, the permission list or the dependency allow-list:
+`LightSdkPlugin.kt`, `LightToolMetadata.kt` and `allowed-dependencies.txt` are
+the same blobs at v0.4.4, v0.4.6 and v0.4.7 (`ed516a9`, `9fca90f`, `1fac867`),
+so §2 to §8 stand unchanged. `tool/`, `docs/`, `TOOL_GUIDELINES.md`,
+`CONTRIBUTING.md`, the root build scripts and `sdk/ui`'s manifest did not
+change either. The 30 files that did: 11 in `sdk/client` (audio, one new
+`LightSettings.kt`, README, build script), 8 in `examples/`, 2 each in
+`plugin/` (`ManifestGenerator.kt` and its test), `sdk/ui`, `sdk/server` and
+`sdk/emulator`, and one each of `sdk/shared`, `gradle.properties` and
+`gradle/libs.versions.toml`.
+
+- **`sdkVersion` is `0.4.7`.** §1
+- **v0.4.5: live stream titles.** `LightStreamDisplay` and
+  `LightPlayerSpec.streamDisplay`. §13
+- **v0.4.6: `LightActivity` is kept across configuration changes.** The
+  generated manifest now sets `android:configChanges` on it. §9, §12
+- **v0.4.6: resize fixes** inside `LightScrollView.kt` and
+  `LightProgressBar.kt`. No signature in `sdk:ui` changed.
+- **v0.4.7: `openBluetoothSettings()`**, with
+  `LightServiceMethod.OpenBluetoothSettings`. §13
+
+Added the same day from the mail probe. These are not version changes; they
+were true at v0.4.4 and are true at v0.4.7:
+
+- The scan's split on `;` ignores string literals. §2
+- Socket, TLS, crypto and Keystore imports pass the scan: tested, where §3
+  only inferred it. §3
+- Six undeclared permissions reach every tool, not two. §9
+- A tool's own TLS socket checks no hostname unless asked; character-set
+  names resolve differently on the device. §12
 
 ## What changed since the July snapshot
 
@@ -80,12 +124,15 @@ Un-learn these first; each is detailed in its section.
   `plugin/build.gradle.kts`.
 - **`minSdk = 34`, `targetSdk = 34`, `compileSdk = 36`.** Verified against:
   root `build.gradle.kts` `ext[...]`. (July: 33 / 36 / 36.)
-- **SDK version lives in `gradle.properties`** as `sdkVersion=0.4.4`. The build
-  server picks its builder image from it, so a tool repo must keep the file.
-  Verified against: `gradle.properties`, `docs/repo/README.md` "Required files".
+- **SDK version lives in `gradle.properties`** as `sdkVersion=0.4.7` (`0.4.4`
+  at the 13 December snapshot). The build server picks its builder image from
+  it, so a tool repo must keep the file. Verified against: `gradle.properties`
+  at v0.4.7, `docs/repo/README.md` "Required files".
 - **Library versions the SDK is built against:** AGP 8.12.3, Kotlin 2.3.20,
   KSP 2.3.6, Compose BOM 2026.03.01, Room 2.7.0, media3 1.10.1, Ktor 3.4.2,
-  kotlinx-datetime 0.8.0. Verified against: `gradle/libs.versions.toml`.
+  kotlinx-datetime 0.8.0. Verified against: `gradle/libs.versions.toml`. All
+  eight are the same at v0.4.7; the catalog's one addition since v0.4.4 is
+  `kotlinx-coroutines-test` 1.10.2, a test dependency of `:sdk:client` itself.
 - **Standard commands.** Unit tests: `./gradlew :tool:testDebugUnitTest`.
   Build + run the plugin scan: `./gradlew :tool:assembleDebug`. The PR gate is
   `./gradlew check --stacktrace`. Verified against:
@@ -135,6 +182,9 @@ and `ValidateResolvedDependenciesTask.kt`.
   - **Consequence:** a banned token inside a **string literal**, or in a
     **trailing comment** on a code line, is **not** exempt. Only a statement
     that *begins* with a comment marker is safe.
+  - The split on `;` ignores string literals as well: `"utf-8;"` in a probe
+    was cut into two statements (and still passed). Worth knowing when a
+    violation's line looks odd (mail-spike evidence §11).
 - **Build-script matching strips comments first** (`findBuildScriptViolations`),
   so comments in `build.gradle.kts` are safe. Asymmetric with source scanning.
 - **Declared dependencies are checked at configure time**
@@ -179,6 +229,17 @@ code patterns before relying on any of them. Nothing on this list blocks plain
 arithmetic or `java.io`, `java.nio`, `java.time` imports. (Inference, not
 tested: other `android.*` packages are not blocked by name either, but most of
 their APIs need a `Context` or a system service, which §4 does block.)
+
+Tested on 17 December 2026: a probe tool with these imports passed the scan
+and compiled at v0.4.4, v0.4.6 and v0.4.7. `java.net.Socket`,
+`InetSocketAddress`; `javax.net.ssl.SSLSocket`, `SSLSocketFactory`,
+`SNIHostName`, `SNIServerName`, `SSLException`; `java.security.KeyStore`,
+`java.security.cert.X509Certificate`; `javax.crypto.Cipher`, `KeyGenerator`,
+`SecretKeyFactory`, `spec.GCMParameterSpec`;
+`android.security.keystore.KeyGenParameterSpec`, `KeyInfo`, `KeyProperties`;
+`java.util.Base64`; `java.nio.charset.Charset`; `android.util.Log`. So a tool
+can open its own TLS socket and use the Android Keystore without tripping this
+list (mail-spike evidence §4, §15, §16).
 
 ## 4. Blocked code patterns
 
@@ -370,20 +431,31 @@ Verified against: `LightSdkPlugin.kt` (`applyToolMetadata`) and
 - The generated manifest always declares `LightSdkApplication`, `LightActivity`
   (`singleTask`, the launcher activity) and `LightSdkReceiver`. Permissions are
   the union of declared, permission-implied and capability-implied ones.
+- **From v0.4.6 the `LightActivity` entry also sets `android:configChanges`**
+  (orientation, screenSize, screenLayout, smallestScreenSize, density,
+  fontScale, fontWeightAdjustment, keyboard, keyboardHidden, navigation,
+  uiMode, locale, layoutDirection), so those changes no longer recreate the
+  activity. Verified against: `ManifestGenerator.kt` at v0.4.7 (upstream
+  commit `d1af1f7`, PR #421), and seen in the merged manifest of a tool built
+  at v0.4.6. Not checked on the device.
 - **`:sdk:ui`'s own library manifest adds `CAMERA` and `VIBRATE` to every
-  tool**, whether or not the tool scans a code. Still true at v0.4.4 (upstream
+  tool**, whether or not the tool scans a code. Still true at v0.4.7 (upstream
   issue #309 is closed, the declaration remains). Say so in a defense doc
   rather than let a reviewer find it. Verified against:
   `sdk/ui/src/main/AndroidManifest.xml`.
-- **Four more permissions reach every tool's merged manifest** from SDK
-  dependencies: `ACCESS_NETWORK_STATE` and `WAKE_LOCK` from
+- **Four more arrive through `:sdk:client`'s dependencies:**
+  `ACCESS_NETWORK_STATE` and `WAKE_LOCK` from
   `androidx.media3:media3-exoplayer:1.10.1` (`WAKE_LOCK` also from
   `androidx.work:work-runtime:2.10.0`), and `RECEIVE_BOOT_COMPLETED` and
-  `FOREGROUND_SERVICE` from `work-runtime`. With `CAMERA` and `VIBRATE`, a tool
-  that declares only `INTERNET` ships seven permissions. List them in a defense
-  doc too. Verified against: `tool/build/outputs/logs/manifest-merger-debug-report.txt`
-  of a v0.4.4 scaffold build (15 and 17 December 2026); `androidx.core:core`
-  also adds the usual `<applicationId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
+  `FOREGROUND_SERVICE` from `work-runtime`. With the two above that is six
+  undeclared permissions, so a tool that declares only `INTERNET` ships seven.
+  List them in a defense doc too. `androidx.core:core` also adds the usual
+  `<applicationId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. Seen in the
+  merged manifest (`tool/build/intermediates/merged_manifests/debug/`) at
+  v0.4.4, v0.4.6 and v0.4.7, and in the package installed on the LP3 at
+  v0.4.4; sources from
+  `tool/build/outputs/logs/manifest-merger-debug-report.txt` at v0.4.4. A
+  release build was not inspected (mail-spike evidence §6, §11, §15, §16).
 - `manifestPlaceholders["sdkVersion"]` is forced to the SDK version the tool
   compiles against.
 - `.so` files are never stripped (`jniLibs.keepDebugSymbols`), so packaged
@@ -500,9 +572,20 @@ Verified against `sdk/client/src/main/kotlin/com/thelightphone/sdk/`
   screen's `onScreenShow`.
 - The nav back stack and view models are **in-memory only** — process death
   loses them. Design every state to be rebuildable from durable storage.
+  From v0.4.6 `LightActivity` is kept across configuration changes (§9);
+  process death still loses both.
 - Lint rules shipped with the SDK: `LightJobDetector`,
   `ActivityAccessDetector`, `LightAlertDismissDetector`
   (`lint-rules/src/main/kotlin/com/thelightphone/lint/`).
+- **A tool that opens its own TLS socket must ask for the hostname check.** A
+  bare `SSLSocket` verifies the certificate chain but not the name, unless
+  `endpointIdentificationAlgorithm = "HTTPS"` is set; so on a desktop JVM and
+  on the LP3. And on Android, setting `SSLParameters.serverNames` replaces the
+  name that gets checked, which a desktop JVM does not do. Seen on the LP3 at
+  v0.4.4 (mail-spike evidence §9a, §9b).
+- **Character-set names do not resolve the same way on the LP3 and on a
+  desktop JDK**, so a decoder picked by name needs a check on the device, not
+  only a JVM test (mail-spike evidence §8a).
 
 ## 13. SDK client surface (what a tool can reach)
 
@@ -534,20 +617,28 @@ the `light-sdk-reference` skill.
     where the device supports it; `MicSource.Mic` always works.
   - Needs `RECORD_AUDIO`. `examples/audio-demo` shows player, recorder,
     capture and tone.
+  - **New in v0.4.5:** `LightPlayerSpec.streamDisplay: LightStreamDisplay`,
+    `Off` by default or `IcyTitle`. With `IcyTitle` a detached player shows
+    the live ICY stream title in the system's now-playing display and keeps
+    the item's artist. Ignored for attached playback. The SDK's own example:
+    `LightPlayerSpec(playback = LightAudioPlayback.Detached, streamDisplay =
+    LightStreamDisplay.IcyTitle)`. Verified against: `AudioTypes.kt`,
+    `LightAudio.kt`, `sdk/client/README.md` at v0.4.7.
 - **Media library** (`LightMedia.kt`): `loadImages`, `loadVideos`,
   `decodeImage`, `readItem` (raw bytes), and a `Video` composable. Needs
   `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO`. This is read access to what is
   already on the phone.
 - **Camera: QR scanning only.** `LightCodeScanner` is the only camera surface
   in `sdk:ui`; there is no preview or photo-capture API for tools. An upstream
-  PR adding one (#423) was open on 2026-12-13.
+  PR adding one (#423) was open on 2026-12-13. Still QR only at v0.4.7.
 - **Location** is a LightOS service call, not a `LocationManager`:
   `LightServiceMethod.GetCurrentLocation` (latest cached fix: latitude,
   longitude, accuracyMeters, timestampMs — all nullable), `GetDefaultLocation`,
   `RequestLocationUpdates` (stays active while any tool asked in the last ~1
   minute), `ReleaseLocationUpdates`. Called with `callRemoteServiceMethod`.
   Verified against: `sdk/shared/.../LightServiceMethod.kt`,
-  `examples/ui-demo/.../UiDemoLocationScreen.kt`.
+  `examples/ui-demo/.../UiDemoLocationScreen.kt`. All four methods are still
+  there at v0.4.7.
 - **Location on a real LP3 differs from the SDK's emulator server** in two
   ways. Do not take `sdk/emulator/.../EmulatorLocationHelper.kt` as a guide to
   LightOS here; its check (`:59–69`) passes either location permission.
@@ -576,6 +667,12 @@ the `light-sdk-reference` skill.
   granted them. `GetPermission` (`checkPermission`, `:203`) reports Android's
   own grant state: `Denied` before ACCEPT, `Granted` after. *Verified on a
   device:* LP3 `TLP301`, build `00WW_1_440000`, 15 December 2026.
+- **Bluetooth settings (new in v0.4.7):** `suspend fun
+  openBluetoothSettings(): LightResult<Unit>` in `com.thelightphone.sdk` opens
+  LightOS on its Bluetooth settings screen, through
+  `LightServiceMethod.OpenBluetoothSettings`. It opens a settings screen; it
+  is not a Bluetooth API. Verified against: `sdk/client/.../LightSettings.kt`,
+  `sdk/shared/.../LightServiceMethod.kt`, `sdk/client/README.md` at v0.4.7.
 - **Also present:** `LightNotifications`, alerts (`LightAlertScheduler`),
   `LightContacts`, `LightConnectivity`, `LightFileShare`, NFC, haptics, push
   (`LightPushManager`, UnifiedPush).
