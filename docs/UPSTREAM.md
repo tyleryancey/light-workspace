@@ -35,8 +35,8 @@ That third category is worth internalizing before you invest effort. A fix that 
 **Check it's still a bug.** These files change fast. Fetch upstream and read the current version of whatever you're reporting against — a fix may already have landed.
 
 ```bash
-git -C ~/Documents/lightphone/light-sdk fetch upstream main
-git -C ~/Documents/lightphone/light-sdk log --oneline upstream/main -15
+git -C ~/Projects/lightphone/light-sdk fetch upstream main
+git -C ~/Projects/lightphone/light-sdk log --oneline upstream/main -15
 ```
 
 **Check nobody else filed it.** Search both open and closed issues, and the Discussions.

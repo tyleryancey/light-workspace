@@ -10,12 +10,12 @@
 # clone has an `upstream` remote pointing at lightphone/light-sdk (read-only) and an
 # unpinned gh can resolve the base repo to upstream.
 #
-# Usage: health.sh [workspace-root]     (default: ~/Documents/lightphone)
+# Usage: health.sh [workspace-root]     (default: ~/Projects/lightphone)
 
 set -u
 set -o pipefail
 
-WORKSPACE="${1:-$HOME/Documents/lightphone}"
+WORKSPACE="${1:-$HOME/Projects/lightphone}"
 EXPECTED_PKG="com.lightos"
 NOW=$(date +%s)
 

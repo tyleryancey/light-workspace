@@ -6,7 +6,7 @@ Two levels of emulator exist, and picking the right one saves a lot of wasted se
 
 **The LightOS emulator installed as a privileged system app** is the only way to exercise push notifications and special permissions off real hardware, because those need the LightService running with system privileges. It's a genuinely fiddly one-time-per-machine setup.
 
-Upstream's canonical instructions are `docs/system_app/README.md` in `lightphone/light-sdk` (mirrored locally at `~/Documents/lightphone/light-sdk`). **Read that file rather than trusting this one blindly** — it's pre-1.0 and changes. This document captures the shape of the process, the values that matter, and the traps.
+Upstream's canonical instructions are `docs/system_app/README.md` in `lightphone/light-sdk` (mirrored locally at `~/Projects/lightphone/light-sdk`). **Read that file rather than trusting this one blindly** — it's pre-1.0 and changes. This document captures the shape of the process, the values that matter, and the traps.
 
 ## Plain AVD — matching the LP3
 

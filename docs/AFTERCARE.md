@@ -3,7 +3,7 @@
 - [ ] Delete old local folders `light-tools/` and `light-tools-tides/` (everything is pushed; ~1.4 GB back)
 - [ ] Delete `light-tools-sun-and-moon/` (spec rescued to specs/sun-and-sky.md) and the four `Untitled_*` files (rescued to notes/)
 - [ ] Delete `~/Documents/lightphone.zip` (755 MB) and `~/Documents/light-tools-tides.zip` (79 MB)
-- [ ] Review then archive/delete `~/Documents/light-phone-3-lightos-dev/` (1.5 GB; contains an untracked ledger plan doc — check before deleting) and the `tyleryancey/light-sdk-sudoku-port` GitHub repo
+- [ ] Review then archive/delete `~/Projects/lightphone/light-phone-3-lightos-dev/` (1.5 GB; contains an untracked ledger plan doc — check before deleting) and the `tyleryancey/light-sdk-sudoku-port` GitHub repo
 - [ ] `./gradlew clean` in idle projects (~2.3 GB regenerable output)
 - [ ] Review/merge the open sync PRs the smoke test created in each tool repo
 - [ ] Optional, no longer urgent: file either upstream bug from `docs/UPSTREAM-BACKLOG.md` (human-authored, issue-first). Both private SDK patches were dropped 2026-07-26 so the repos sync cleanly; the bugs are documented with patches, evidence, and recovery instructions. The system-back one is the better first filing.

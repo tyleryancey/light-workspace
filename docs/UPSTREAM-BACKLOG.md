@@ -15,8 +15,8 @@ So the calculus is: a private SDK patch buys local-only correctness, costs a per
 Every patch below is a permanent ancestor of its repo's `main`, so nothing is lost:
 
 ```bash
-git -C ~/Documents/lightphone/light-sudoku show 3647845      # read it
-git -C ~/Documents/lightphone/light-sudoku cherry-pick 3647845   # re-apply it
+git -C ~/Projects/lightphone/light-sudoku show 3647845      # read it
+git -C ~/Projects/lightphone/light-sudoku cherry-pick 3647845   # re-apply it
 ```
 
 Before re-applying or filing, **check whether upstream has since fixed it** — these are pre-1.0 files under active change:

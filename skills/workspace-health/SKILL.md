@@ -1,6 +1,6 @@
 ---
 name: workspace-health
-description: Read-only cross-repo health sweep of the Light Phone workspace (~/Documents/lightphone/light-*) — unpushed commits that exist on no remote, open sync/upstream-* PRs silently blocking all future syncs, red or auto-disabled GitHub Actions workflows, upstream/main drift, serverPackage drift, and gitignored local-only state. Use this whenever asked to check the state of my repos, what's unpushed, workspace status, whether anything is broken across my tools, whether any CI went red, for a weekly check-in, or "what was I working on" — and before any release, sync, or cleanup that assumes a clean workspace.
+description: Read-only cross-repo health sweep of the Light Phone workspace (~/Projects/lightphone/light-*) — unpushed commits that exist on no remote, open sync/upstream-* PRs silently blocking all future syncs, red or auto-disabled GitHub Actions workflows, upstream/main drift, serverPackage drift, and gitignored local-only state. Use this whenever asked to check the state of my repos, what's unpushed, workspace status, whether anything is broken across my tools, whether any CI went red, for a weekly check-in, or "what was I working on" — and before any release, sync, or cleanup that assumes a clean workspace.
 ---
 
 # Workspace health
@@ -8,12 +8,12 @@ description: Read-only cross-repo health sweep of the Light Phone workspace (~/D
 ## Run it
 
 ```bash
-bash ~/.claude/skills/workspace-health/scripts/health.sh          # default root: ~/Documents/lightphone
+bash ~/.claude/skills/workspace-health/scripts/health.sh          # default root: ~/Projects/lightphone
 bash ~/.claude/skills/workspace-health/scripts/health.sh /some/other/root
 ```
 
 That path assumes the install symlink exists:
-`ln -s ~/Documents/lightphone/light-workspace/skills/workspace-health ~/.claude/skills/workspace-health`
+`ln -s ~/Projects/lightphone/light-workspace/skills/workspace-health ~/.claude/skills/workspace-health`
 (the installation step — see **Placement** below). If it is missing, run
 `scripts/health.sh` from this skill's own directory instead.
 
@@ -197,5 +197,5 @@ Installed at **user level**, symlinked from `light-workspace/skills/` into
 `~/.claude/skills/`, because it spans repos and must be invocable from anywhere —
 unlike the per-repo skills. Consequently the script **must not assume the current
 working directory is a repo**: it takes the workspace root as `$1`, defaulting to
-`~/Documents/lightphone`, and addresses every repo with `git -C`. Do not add
+`~/Projects/lightphone`, and addresses every repo with `git -C`. Do not add
 logic that depends on `cd` or on being launched inside a clone.

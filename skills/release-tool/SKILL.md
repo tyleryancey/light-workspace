@@ -20,7 +20,7 @@ point of this skill: turn an awkward-to-undo state into "caught before push."
 ## Layout
 
 Five repos, `tyleryancey/light-{sudoku,chess,ledger,ringtone-studio,tides}`, cloned at
-`~/Documents/lightphone/light-<tool>`. Tool identity — `id`, `label`, `versionCode`,
+`~/Projects/lightphone/light-<tool>`. Tool identity — `id`, `label`, `versionCode`,
 `versionName`, `permissions`, `serverPackage` — lives in `tool/lighttool.toml`.
 
 **Pass `-R tyleryancey/light-<tool>` to every `gh` call.** Each clone has an `upstream`
@@ -40,7 +40,7 @@ drive it on the device first.
 ## 2. Preflight
 
 ```bash
-~/Documents/lightphone/light-workspace/skills/release-tool/scripts/preflight.sh ~/Documents/lightphone/light-<tool>
+~/Projects/lightphone/light-workspace/skills/release-tool/scripts/preflight.sh ~/Projects/lightphone/light-<tool>
 ```
 
 (Also reachable as `~/.claude/skills/release-tool/scripts/preflight.sh` once the skill is
@@ -102,7 +102,7 @@ Edit both halves together, because they are one fact in two fields:
   `**Commit:**` line's `git rev-list -n 1 v<version>` hint.
 
 ```bash
-cd ~/Documents/lightphone/light-<tool>
+cd ~/Projects/lightphone/light-<tool>
 git checkout -b release/v1.3.2
 # edit tool/lighttool.toml and SUBMISSION.md
 git commit -am "Bump to 1.3.2 (versionCode 6)"
@@ -124,7 +124,7 @@ a `main` that matches `origin/main`.
 Only after preflight is green and device QA is confirmed:
 
 ```bash
-cd ~/Documents/lightphone/light-<tool>
+cd ~/Projects/lightphone/light-<tool>
 git tag v1.3.2            # LIGHTWEIGHT only — never `git tag -a` (see below)
 git push origin v1.3.2
 ```

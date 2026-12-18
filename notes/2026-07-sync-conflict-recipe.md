@@ -8,8 +8,8 @@
     Two ways to execute, per branch:
 
     Option A — redo the merge cleanly on the branch itself (what I did for chess, and cleaner history):
-    # sudoku: in ~/Documents/lightphone/light-tools (already on sudoku)
-    # ledger: in ~/Documents/lightphone/light-tools-ledger
+    # sudoku: in ~/Projects/lightphone/light-tools (already on sudoku)
+    # ledger: in ~/Projects/lightphone/light-tools-ledger
     git fetch origin
     git merge origin/main
     # fix tool/lighttool.toml as above, then:
