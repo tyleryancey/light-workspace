@@ -103,8 +103,15 @@ for commit in $(git log --format=%h -- "$SRC"); do
   if cmp -s "$TMP/live" "$TMP/commit"; then MATCH="$commit"; break; fi
 done
 
+# Once live has our version, its plugin.json came from here, so compare that too.
+same_manifest() {
+  python3 -I -c 'import json,sys
+new, live = (json.load(open(p)) for p in sys.argv[1:])
+sys.exit(any(live.get(k) != new[k] for k in new))' \
+    "$NEW/.claude-plugin/plugin.json" "$LIVE/.claude-plugin/plugin.json"
+}
 SAME=""
-diff -r "${EXCLUDE[@]}" "$LIVE" "$NEW" >/dev/null && SAME=1
+diff -r "${EXCLUDE[@]}" "$LIVE" "$NEW" >/dev/null && same_manifest && SAME=1
 
 if [ -n "$SAME" ] && [ "$LIVE_VERSION" = "$VERSION" ]; then
   echo "Live is already $VERSION with the same files. Nothing to upload."
