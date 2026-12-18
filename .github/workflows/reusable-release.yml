@@ -35,7 +35,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       # assembleRelease, matching the build command recorded in ci/templates/SUBMISSION.md and
       # ci/templates/README.md. Both variants are signed with the same upstream scaffold key
       # (sdk/keys/lightsdk-dev.jks, applied to debug and release alike in tool/build.gradle.kts),
