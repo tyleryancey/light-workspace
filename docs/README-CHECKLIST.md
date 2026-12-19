@@ -41,9 +41,12 @@ physical LP3), not what should theoretically work.
 ## Build from source
 
 Why: this is what a reviewer or contributor actually runs. What's good:
-copy-pasteable commands, and the GitHub Packages `read:packages` token
-requirement stated explicitly — SDK artifacts don't build without it, and
-the SDK README's own property names for it are wrong.
+copy-pasteable commands. If the repo's `settings.gradle.kts` names
+`maven.pkg.github.com`, state the GitHub Packages `read:packages` token
+requirement explicitly — SDK artifacts don't build without it there, and
+the SDK README's own property names for it are wrong. If it does not
+name it, the build needs no token, and the section says nothing about
+one.
 
 ## Attribution
 

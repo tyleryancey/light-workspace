@@ -44,6 +44,6 @@ TODO: one paragraph arguing this tool matches the Light ethos — finite, no fee
 
 ## Sharp edges
 
-- Gradle needs GitHub Packages credentials as `GH_PACKAGES_USER`/`GH_PACKAGES_TOKEN` env vars, or `gpr.user`/`gpr.key` in `local.properties` — the SDK README's own property names for these are wrong.
+- If `settings.gradle.kts` names `maven.pkg.github.com`, Gradle needs GitHub Packages credentials as `GH_PACKAGES_USER`/`GH_PACKAGES_TOKEN` env vars, or `gpr.user`/`gpr.key` in `local.properties` — the SDK README's own property names for these are wrong. If it does not name it, Gradle needs no credentials.
 - `serverPackage` must stay `com.lightos` in commits: Light's builder compiles the committed value, so an emulator value produces an APK that cannot bind to LightOS on real hardware. Flip it locally for AVD work, then restore with `git checkout -- tool/lighttool.toml` before committing.
 -

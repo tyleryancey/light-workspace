@@ -17,7 +17,7 @@ Every example below uses `$D`. **Run them from inside the tool repo you're worki
 ## Prerequisites
 
 - macOS with Android Studio's SDK installed; `adb` on `PATH` (`~/Library/Android/sdk/platform-tools`).
-- **GitHub Packages credentials for Gradle**, or the build fails immediately with a 401 / package-resolution error before compiling anything: env vars `GH_PACKAGES_USER` / `GH_PACKAGES_TOKEN`, or `gpr.user` / `gpr.key` in `local.properties`. The SDK README's property names are wrong — `settings.gradle.kts` is the authority. This exact confusion has cost real debugging time; check it first when `./gradlew` dies instantly.
+- **GitHub Packages credentials for Gradle, only if this repo's `settings.gradle.kts` names `maven.pkg.github.com`.** Run `grep -n 'maven.pkg.github.com' settings.gradle.kts` from the repo root. If it prints a line, the build fails immediately with a 401 / package-resolution error before compiling anything unless Gradle has credentials: env vars `GH_PACKAGES_USER` / `GH_PACKAGES_TOKEN`, or `gpr.user` / `gpr.key` in `local.properties`. The SDK README's property names are wrong — `settings.gradle.kts` is the authority. This exact confusion has cost real debugging time; check it first when `./gradlew` dies instantly. If it prints nothing, the build needs no credentials and there is nothing to set: upstream's `settings.gradle.kts` stopped naming GitHub Packages in v0.1.1.
 - A connected target: a running AVD (`~/Library/Android/sdk/emulator/emulator -avd <name>`) and/or a physical LP3 over USB with debugging enabled.
 
 ## Pin a device first

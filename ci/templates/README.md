@@ -22,6 +22,8 @@ cd $(basename {{REPO}})
 ./gradlew :tool:assembleRelease
 ```
 
+TODO: run `grep -n 'maven.pkg.github.com' settings.gradle.kts`. If it prints a line, keep the next paragraph and delete this one. If it prints nothing, delete both: the build needs no token.
+
 Building against the SDK's GitHub Packages artifacts requires a GitHub token with `read:packages` scope, set as `GH_PACKAGES_USER`/`GH_PACKAGES_TOKEN` env vars or `gpr.user`/`gpr.key` in `local.properties`.
 
 ## Attribution
