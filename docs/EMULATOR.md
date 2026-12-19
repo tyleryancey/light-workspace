@@ -47,7 +47,7 @@ Upstream's own troubleshooting table covers the common failures — wrong uid, v
 
 ## Prerequisites that bite before you start
 
-Gradle can't resolve the SDK's dependencies without GitHub Packages credentials, and the failure is an immediate 401 that looks unrelated to setup. Provide `GH_PACKAGES_USER` / `GH_PACKAGES_TOKEN` as environment variables, or `gpr.user` / `gpr.key` in `local.properties`. **The SDK README's property names are wrong** — this has cost real debugging time more than once.
+Check the repo you are building in first: `grep -n 'maven.pkg.github.com' settings.gradle.kts`. If it prints a line, Gradle can't resolve the SDK's dependencies without GitHub Packages credentials, and the failure is an immediate 401 that looks unrelated to setup. Provide `GH_PACKAGES_USER` / `GH_PACKAGES_TOKEN` as environment variables, or `gpr.user` / `gpr.key` in `local.properties`. **The SDK README's property names are wrong** — this has cost real debugging time more than once. If it prints nothing, Gradle needs no credentials: upstream's `settings.gradle.kts` stopped naming GitHub Packages in v0.1.1.
 
 `adb` and `emulator` come from the Android SDK install (`~/Library/Android/sdk/platform-tools` and `.../emulator` on macOS); add them to `PATH`.
 

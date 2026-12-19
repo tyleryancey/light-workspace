@@ -9,7 +9,7 @@ One tool = one public repo = one folder = one Android Studio project = one Claud
 
 `light-workspace/ci/create-tool-repo.sh` already does the mechanical middle of this. **Wrap it; never reimplement it.** It creates the public repo, pushes your branch as `main`, installs the four caller workflows and the PR template, generates `SUBMISSION.md`, writes the README template over the SDK's inherited README, sets topics, and applies branch protection last (so its own setup commit can land directly on `main`). Any of that copied into this skill drifts the moment the script changes.
 
-What the script does *not* do, and this skill must: create the branch, set the tool's identity, place `CLAUDE.md` / `00-ASSESSMENT.md`, get the two Actions secrets in place, make the local clone, and verify the result.
+What the script does *not* do, and this skill must: create the branch, set the tool's identity, place `CLAUDE.md` / `00-ASSESSMENT.md`, get the Actions secrets in place, make the local clone, and verify the result.
 
 ## Before you start
 
@@ -127,14 +127,23 @@ git push -u origin docs/plan-of-record
 
 ## Step 6 — Secrets (interactive; you stop and wait here)
 
-CI cannot pass without two Actions secrets, so they must be set **before the first PR opens**. Print these for the human to run in their own terminal, then **stop and wait for them to confirm both are set** — do not proceed to Step 7 on your own:
+Set the repo's Actions secrets **before the first PR opens**. Which ones it needs depends on its own `settings.gradle.kts`; where `LIGHT_PACKAGES_TOKEN` is needed, CI cannot pass without it. From the root of the clone made in Step 4:
 
 ```bash
-gh secret set LIGHT_PACKAGES_TOKEN -R tyleryancey/light-<tool>
-gh secret set LIGHT_CI_PAT         -R tyleryancey/light-<tool>
+grep -n 'maven.pkg.github.com' settings.gradle.kts
 ```
 
-The secret **name** is the argument. The value is pasted at the hidden prompt `gh` puts up. Resume only once both names appear:
+- **It prints nothing**: the build resolves nothing from GitHub Packages, and the repo needs `LIGHT_CI_PAT` only. This is the case for a tool scaffolded from an SDK at v0.1.1 or later.
+- **It prints a line**: the build resolves from GitHub Packages, and the repo needs `LIGHT_PACKAGES_TOKEN` as well.
+
+Print the commands for the secrets this repo needs, for the human to run in their own terminal, then **stop and wait for them to confirm each one is set** — do not proceed to Step 7 on your own:
+
+```bash
+gh secret set LIGHT_CI_PAT         -R tyleryancey/light-<tool>
+gh secret set LIGHT_PACKAGES_TOKEN -R tyleryancey/light-<tool>   # only if the grep printed a line
+```
+
+The secret **name** is the argument. The value is pasted at the hidden prompt `gh` puts up. Resume only once each name this repo needs appears:
 
 ```bash
 gh secret list -R tyleryancey/light-<tool>
@@ -148,12 +157,12 @@ What each one is for, so you can explain it rather than recite it:
 
 | secret | scopes | who uses it |
 |---|---|---|
-| `LIGHT_PACKAGES_TOKEN` | classic PAT, `read:packages` | `reusable-check.yml` and `reusable-release.yml` — fetching the SDK's GitHub Packages artifacts. Without it Gradle 401s and nothing builds. |
+| `LIGHT_PACKAGES_TOKEN` | classic PAT, `read:packages` | Only a repo whose `settings.gradle.kts` names `maven.pkg.github.com`. There, `reusable-check.yml` and `reusable-release.yml` use it to fetch the SDK's GitHub Packages artifacts; without it Gradle 401s and nothing builds. In any other repo the workflows pass an empty value and Gradle does not read it. |
 | `LIGHT_CI_PAT` | classic PAT, `repo` + `workflow` | `reusable-sync.yml` only. The sync workflow pushes branches that touch `.github/workflows/`, which `GITHUB_TOKEN` can never do — hence the `workflow` scope and a PAT at all. |
 
 Failure signature worth naming up front: if the first PR's `check / check` dies immediately on a GitHub Packages 401, `LIGHT_PACKAGES_TOKEN` is missing or expired. Set it, then re-run the job — nothing about the code is wrong.
 
-Classic PATs expire. When either token rotates, it has to be re-set on *every* tool repo.
+Classic PATs expire. When either token rotates, it has to be re-set on *every* tool repo that holds it.
 
 ## Step 7 — Verify
 
@@ -177,7 +186,7 @@ A green first PR is the real end of scaffolding. Everything before it is unverif
 
 - **Merge PRs with `--merge`. Never squash, never rebase.** Squashing drops upstream's commits from `main`'s ancestry, and every later upstream sync then re-conflicts against history it can no longer find. This is not a style preference; it's the thing that keeps syncing viable.
 - **CI is shared.** The four workflows in each repo are ~10-line callers of reusable workflows in `tyleryancey/light-workspace`, referenced `@main`. Shared CI changes land once, in light-workspace, and apply to every tool repo. Never copy workflow logic into a tool repo — that's how a fleet fragments.
-- **Gradle needs GitHub Packages credentials locally** too: `GH_PACKAGES_USER`/`GH_PACKAGES_TOKEN` env vars, or `gpr.user`/`gpr.key` in `local.properties`. The SDK README's own property names for these are wrong.
+- **Gradle needs GitHub Packages credentials locally too, if `settings.gradle.kts` names `maven.pkg.github.com`** (Step 6's check): `GH_PACKAGES_USER`/`GH_PACKAGES_TOKEN` env vars, or `gpr.user`/`gpr.key` in `local.properties`. The SDK README's own property names for these are wrong. If it does not name it, Gradle needs no credentials.
 - Occasional SDK patches outside `tool/` are allowed but flagged by CI as a warning — they should be tracked toward upstreaming (`docs/UPSTREAM-BACKLOG.md`), issue-first, since `lightphone/*` is read-only from here.
 
 ## Where to go next
